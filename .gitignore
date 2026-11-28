@@ -1,0 +1,28 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+**/build/
+**/.gradle/
+**/local.properties
+**/key.properties
+*.jks
+*.keystore
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+**/google-services.json
+**/GoogleService-Info.plist
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+.firebase/
+**/node_modules/
+coverage/
+.DS_Store
+.idea/
+*.iml

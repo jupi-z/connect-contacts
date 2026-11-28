@@ -1,0 +1,5 @@
+# Contributor license agreement policy
+
+A separate signed contributor license agreement (CLA) is required before merging external copyrightable contributions. The intended agreement will allow Ameno Kizele to distribute accepted contributions under AGPL-3.0-only and alternative commercial terms, including sublicensing, without requiring a copyright assignment unless separately agreed. Contributors should retain ownership of their original contributions and warrant authority to grant the relevant rights; employer authorization and any necessary patent rights must be addressed.
+
+This is a policy, not an executed CLA or a legally approved contract. A checked box or submission of a pull request alone is not treated as acceptance. The maintainer must obtain a reviewed agreement (individual and corporate variants as needed), arrange explicit signature and retain records privately. Until this is ready, accept bug reports and design feedback, but do not merge external copyrightable code or assets. Do not publish contributor signatures or private identity records.

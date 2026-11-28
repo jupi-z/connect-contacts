@@ -1,0 +1,36 @@
+# MVP product specification — v0.1
+
+## Purpose
+A living professional phonebook: users publish their own professional profile and discover and synchronize consenting peers. Launch market DRC; pilot Lubumbashi. Android first; French default. Target 31 December 2026 for a usable pilot, not guaranteed Play approval or adoption.
+
+## Primary experience
+1. Google sign-in, consent disclosure, profile creation.
+2. Complete and preview public profile; verify phone with SMS credential linked to the existing account. Explicit opt-in for directory listing and separately for number sharing/synchronization. Default private.
+3. Directory search by name, profession, company, sector, province/city. Paginated and bounded. Profile details and call/WhatsApp/email intents only where shared.
+4. Sync: off by default; select individual, city, sectors or all opted-in professionals. Show count, scope, estimated device impact and confirm. Start capped at 500 contacts/device; all mode means up to that cap, with transparent truncation, no automatic unbounded download. User can pause, remove managed contacts, exclude a person, or manually refresh. No user contact uploads.
+5. Share a QR linking to a profile (access rules still apply); export authorized vCard explicitly. No personal data embedded in QR. Offline vCard import fallback.
+6. Privacy and account: view/edit visibility, withdraw, block/report, sign out, delete account and data via app and a web request path. On withdrawal, remove directory entry promptly and managed copies at next successful reconciliation; explain offline/manual copies cannot be recalled.
+7. Minimal web administration: authorized staff only; report queue, suspend profile, reinstate, audit actions. No bulk PII export.
+
+## Profile fields
+Required to publish: given name, family name, profession/function, sector, country, province and city, professional phone verified. Optional: postnom, display name, company, company role, professional email, WhatsApp, short bio, services/skills, professional address, website, LinkedIn and other validated links, profile photo/company logo. No home address, ID documents, date of birth, or unnecessary sensitive information. Visibility per optional contact field; verified means phone possession only, not professional credential verification.
+
+## Acceptance matrix
+| ID | Acceptance |
+|---|---|
+| M1 | Google login creates a stable UID; sign out and re-login do not duplicate accounts. |
+| M2 | Required fields validated; user can preview/edit; no unconsented listing. |
+| M3 | SMS verification linked to UID; phone changes invalidate verification; no fake verified state; errors recoverable. |
+| M4 | Search returns only authorized active projections, bounded and paginated; blocked/suspended/deleted profiles excluded. |
+| M5 | On real Android device, consented sync inserts, updates and removes only app-owned raw contacts; rerun is idempotent; duplicates and permission denial handled; cap enforced. |
+| M6 | QR resolves permitted profile; vCard contains only visible fields; no unauthorized access from link. |
+| M7 | Withdrawal/deletion hides profile; managed copies reconcile on online refresh; account and stored data deleted with documented retention; web deletion route functional. |
+| M8 | Admin role enforced server-side; report/suspend/reinstate audited; ordinary users cannot gain admin rights. |
+| M9 | Network loss, offline cache, retry, error and empty states tested; no destructive sync on transient failure. |
+| M10 | French UI, accessible labels, scalable text, confirmation for destructive actions; source/license link and privacy disclosure accessible. |
+
+## Pilot hypotheses (not forecasts)
+30-day test: 500 enrolled professionals, 80% complete profiles, 30% report at least one new professional contact. Measure only with consent and minimal aggregate data. No new product features to chase targets. Paid spend requires approval.
+
+## Explicit exclusions
+Messaging, social feeds, recruitment, marketplace, offers/tenders, payments, premium subscriptions, company directories, cross-product integrations, iOS, national-scale rollout. See ROADMAP.md for noncommitted future ideas.

@@ -1,0 +1,35 @@
+# Connect Contacts
+
+**A living professional directory and contact synchronization app.**
+
+Connect Contacts is an Android-first, open-source project created by Ameno Kizele. Its purpose is to make professional contact details easy to discover, share and keep up to date, starting in the Democratic Republic of the Congo.
+
+**Status:** pre-development; target is a usable pilot MVP by 31 December 2026. No production service, application download or verified release is claimed yet.
+
+## MVP
+- Sign in with Google; create and edit a professional profile.
+- Verify a professional phone number before publishing it as verified.
+- Discover consenting professionals by name, profession, sector and city.
+- Synchronize selected or explicitly opted-in groups of contacts with Android's address book.
+- Share a profile with QR code and vCard.
+- Control visibility, revoke sharing, block/report abuse and delete an account.
+- Minimal moderation administration.
+
+The hosted service is intended to be operated by Monarque Group S.A.S. under an agreement with the individual rights holder. This repository is not a transfer of ownership.
+
+## Start here
+- [MVP specification](docs/PRODUCT.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Implementation plan](docs/DELIVERY.md)
+- [Future roadmap](docs/ROADMAP.md)
+- [Privacy and security requirements](docs/PRIVACY.md)
+- [Agent instructions](AGENTS.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Development
+The application has not yet been scaffolded. The implementation plan defines the intended Flutter/Android and Firebase stack. Setup commands and reproducible build instructions must be added with the first implementation PR; no cloud credentials are included here.
+
+## Licensing
+Copyright © 2026 Ameno Kizele. Original project code is offered under [AGPL-3.0-only](LICENSE), with a separate commercial licensing option for code for which the rights holder can grant such rights. See [LICENSING.md](LICENSING.md) and [COPYRIGHT.md](COPYRIGHT.md). Third-party dependencies remain subject to their own licenses. This public source code does not include or grant access to production data, credentials or services.
+
+No affiliation with or endorsement by Google is implied.
