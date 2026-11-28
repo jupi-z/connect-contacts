@@ -17,6 +17,8 @@ Implement in-app deletion and accessible web request mechanism, with identity ve
 ## Platform approval
 Request the minimum permissions and only after contextual user choice. Validate current Android and Google Play contacts restrictions for target SDK, including restricted MANAGE_CONTACTS where applicable. Justify sync as core functionality and submit necessary declaration; approval not guaranteed. If denied, preserve directory and explicit user-directed exports, label auto-sync blocked and obtain owner decision before release. Do not bypass platform policy.
 
+For iOS, verify App Store Review Guidelines 4.8 (equivalent privacy-preserving login; prefer Sign in with Apple) and 5.1.2 (no address-book harvesting or distribution); only self-submitted, consenting directory data may reach the server. Handle denied/limited Contacts authorization, request purpose string, and test safe managed-contact mutation. Review app privacy labels, account deletion, and background task constraints. Store acceptance and license/distribution compatibility must be checked before shipping. No iOS release if its safety or policy gate is blocked.
+
 References:
 - https://support.google.com/googleplay/android-developer/answer/10144311
 - https://support.google.com/googleplay/android-developer/answer/13327111

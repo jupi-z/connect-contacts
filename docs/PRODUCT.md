@@ -1,10 +1,10 @@
 # MVP product specification — v0.1
 
 ## Purpose
-A living professional phonebook: users publish their own professional profile and discover and synchronize consenting peers. Launch market DRC; pilot Lubumbashi. Android first; French default. Target 31 December 2026 for a usable pilot, not guaranteed Play approval or adoption.
+A living professional phonebook: users publish their own professional profile and discover and synchronize consenting peers. Launch market DRC; pilot Lubumbashi. Android and iOS from the same Flutter codebase; French default. Android is the minimum pilot release gate; iOS is a parallel target conditional on platform feasibility, tooling, signing and approved costs. Target 31 December 2026 for a usable pilot, not guaranteed Play approval or adoption.
 
 ## Primary experience
-1. Google sign-in, consent disclosure, profile creation.
+1. Google sign-in (plus Sign in with Apple on iOS, subject to current store rules), consent disclosure, profile creation.
 2. Complete and preview public profile; verify phone with SMS credential linked to the existing account. Explicit opt-in for directory listing and separately for number sharing/synchronization. Default private.
 3. Directory search by name, profession, company, sector, province/city. Paginated and bounded. Profile details and call/WhatsApp/email intents only where shared.
 4. Sync: off by default; select individual, city, sectors or all opted-in professionals. Show count, scope, estimated device impact and confirm. Start capped at 500 contacts/device; all mode means up to that cap, with transparent truncation, no automatic unbounded download. User can pause, remove managed contacts, exclude a person, or manually refresh. No user contact uploads.
@@ -18,11 +18,11 @@ Required to publish: given name, family name, profession/function, sector, count
 ## Acceptance matrix
 | ID | Acceptance |
 |---|---|
-| M1 | Google login creates a stable UID; sign out and re-login do not duplicate accounts. |
+| M1 | Google login and Apple login where available create a stable UID; explicit authenticated account linking avoids duplicates; do not merge accounts solely by email. |
 | M2 | Required fields validated; user can preview/edit; no unconsented listing. |
 | M3 | SMS verification linked to UID; phone changes invalidate verification; no fake verified state; errors recoverable. |
 | M4 | Search returns only authorized active projections, bounded and paginated; blocked/suspended/deleted profiles excluded. |
-| M5 | On real Android device, consented sync inserts, updates and removes only app-owned raw contacts; rerun is idempotent; duplicates and permission denial handled; cap enforced. |
+| M5 | On real Android and iOS devices, consented sync inserts, updates and removes only demonstrably app-managed contacts; rerun is idempotent; duplicates, limited access and permission denial handled; cap enforced. Platform-specific acceptance is required before declaring that platform supported. |
 | M6 | QR resolves permitted profile; vCard contains only visible fields; no unauthorized access from link. |
 | M7 | Withdrawal/deletion hides profile; managed copies reconcile on online refresh; account and stored data deleted with documented retention; web deletion route functional. |
 | M8 | Admin role enforced server-side; report/suspend/reinstate audited; ordinary users cannot gain admin rights. |
@@ -33,4 +33,4 @@ Required to publish: given name, family name, profession/function, sector, count
 30-day test: 500 enrolled professionals, 80% complete profiles, 30% report at least one new professional contact. Measure only with consent and minimal aggregate data. No new product features to chase targets. Paid spend requires approval.
 
 ## Explicit exclusions
-Messaging, social feeds, recruitment, marketplace, offers/tenders, payments, premium subscriptions, company directories, cross-product integrations, iOS, national-scale rollout. See ROADMAP.md for noncommitted future ideas.
+Messaging, social feeds, recruitment, marketplace, offers/tenders, payments, premium subscriptions, company directories, cross-product integrations, national-scale rollout. See ROADMAP.md for noncommitted future ideas.
