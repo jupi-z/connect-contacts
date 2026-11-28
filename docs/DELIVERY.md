@@ -27,3 +27,6 @@ Firebase project/configuration and billing decision; OAuth SHA fingerprints; SMS
 No Rust-specific dependency may delay MVP. Unavailable iOS tooling remains an iOS release blocker, not a reason to delay Android. Never claim an unverified platform is supported.
 
 After target date: maintenance and pilot evaluation only unless owner authorizes expansion; no competing product roadmap commitment.
+
+## Additional release acceptance (approved)
+Implement registry and first-session optional disclosure in G1–G2, one-way permission/ownership tests in G3, OC1–OC12 and reviewer evidence in G4–G5 per [OFFICIAL-CONTACTS.md](OFFICIAL-CONTACTS.md). No collective official auto-sync unless review gates passed; no delay or scope creep from this optional mode. Confirm actual authorized official details privately before pilot.
