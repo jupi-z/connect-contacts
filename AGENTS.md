@@ -18,3 +18,5 @@ Build Connect Contacts, cross-platform (Android and iOS) professional profile, d
 
 ## Definition of done
 Acceptance matrix in docs/PRODUCT.md plus green executed checks, documented setup, security rule negative tests, device sync validation on each supported platform, release notes and explicit outstanding blockers. Stop and document if any privacy, cost or platform gate cannot be met. Do not silently broaden or weaken requirements.
+
+- Apply docs/OFFICIAL-CONTACTS.md (owner-approved amendment): first-session optional choices, no app lockout, registry in-app by default, individual system save baseline, collective official sync off unless separately reviewed and consented; no unrelated contact reads/uploads/writes, no forced re-add. Test OC1–OC12 and never bypass store policy.
