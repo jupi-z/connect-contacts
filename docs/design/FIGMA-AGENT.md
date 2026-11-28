@@ -1,0 +1,22 @@
+# Mandatory instructions for the Figma agent
+
+## Mission
+Create one editable Figma Design file titled "Connect Contacts — MVP | Design System & Product". Design from this directory, not from imagination. The product is a professional directory and contact sync tool, not a social network. All mobile UI is French. Frame identifiers M/A/W/D/S are stable handoff keys. Preserve existing files; create a new Figma file unless owner provides an explicit target. Do not create a Figma branch in lieu of this Git design branch.
+
+## Method — execute in order
+1. Read all eight companion files and the product/privacy/architecture docs. Inventory logo/brand assets available from owner; do not invent a brand identity if final asset missing. Use the temporary wordmark/mark specified in FOUNDATIONS. Log missing assets and legal copy as blockers, not fake content. If Figma tool requires prerequisite skill, load it; confirm file write permissions. Record starting commit and spec version.
+2. Create pages in the exact order below. Build local variable collections (primitives, semantic colors with Light/Dark modes, spacing, radius), text styles and grids. Build master components and interactive state variants before screens. Use native editable Figma layers, vector icons, Auto Layout, component properties. No flattened screenshots.
+3. Produce wireframes for M01–M15 and A/W screens using screen specs, then turn them into high-fidelity frames. First validate M01, M05, M06, M09, M07 as visual reference; apply identical system to all remaining frames. Do not add a dashboard, feed, onboarding carousel, or more tabs. Use exact copy and fixture data.
+4. Build 15 Light and 15 Dark base mobile frames at 390×844; build A01–A03 at 1440×1024 (light); W01–W03 at 1440×1024 and 390×844 (light). That's 39 canonical frames. Add compact 360×800 and large 430×932 checks for M03/M05/M09/M13/M15; web tablet 768×1024 checks for A02/A03/W01. These are responsive QA variants, not new routes.
+5. Build D01–D15 overlay components with Light/Dark modes; render at least one annotated example for each family. Build S01–S20 documented state families using component variants plus representative full frames when layout changes. M03 creation/edit, M04 entry/code, M07 draft/published, M09 inactive/active, W01 allowed/restricted, W02 confirmation and W03 legal tab variants are required. Annotate state IDs. Native OS dialogs/share sheet/auth web views are represented by notes, not fabricated native controls.
+6. Wire prototype flows from FLOWS.md. Use interactive components where supported, real navigation and back behavior, simulated state transitions clearly identified. Never suggest the prototype actually syncs or verifies an SMS. Test all listed paths.
+7. Run QA-HANDOFF. Inspect rendered screenshots at 100% and frame sizes; check clipping, contrast, alignment, scrolling, keyboard, long names and safe areas. Correct issues before handoff. Mark actual tests run, not assumed. Export shareable previews only if owner needs them; source of truth is editable Figma file. Do not deploy code or touch main.
+8. Deliver Figma file URL, page/frame node links or IDs, exported design token mapping (JSON or CSV), component/state mapping to Flutter, asset provenance, prototype start links, unresolved blockers, and QA checklist. Return a concise summary of completed vs pending. Put handoff notes in this branch if write access is granted. No silent change of product scope.
+
+## Pages
+00 — Cover; 01 — Foundations; 02 — Components; 03 — User Flows; 04 — Mobile / Light; 05 — Mobile / Dark; 06 — States & Overlays; 07 — Admin Web; 08 — Public Web; 09 — Prototype; 10 — Developer Handoff.
+
+Naming: M05 / Annuaire / Light / Default; M05 / Annuaire / Dark / S02; D06 / Permission / Light; A02 / Signalements / Desktop; W01 / Fiche / Mobile / Restricted. Use French visible copy, English semantic component names, stable IDs. Page 09 may link to canonical frames instead of duplicating all screens.
+
+## Scope freeze
+No scanner QR interne, chat, social feed, payments, premium, recruitment, marketplace, notifications center, company account, analytics dashboard, or Rust-related screen. No hardcoded actual user information, live links for sample QR, fake verification or guaranteed background sync. No changes to licensing. No need for approval between routine stages; only stop for unavailable access or consequential contradiction. Record design decisions and any departure from spec.
