@@ -1,0 +1,106 @@
+{
+  "version": "1.1",
+  "source": "Representative samples from owner-supplied Monarque Connect PNG, 2026-11-28; UI colors adapted for contrast",
+  "brand": {
+    "orange": "#FC8707",
+    "gold": "#FECF04",
+    "redOrange": "#FE3401",
+    "red": "#F51907",
+    "green": "#598E12",
+    "charcoalApprox": "#151515"
+  },
+  "semantic": {
+    "bg/canvas": {
+      "light": "#FFFFFF",
+      "dark": "#171717"
+    },
+    "bg/subtle": {
+      "light": "#FAFAF9",
+      "dark": "#1C1917"
+    },
+    "bg/surface": {
+      "light": "#FFFFFF",
+      "dark": "#292524"
+    },
+    "bg/selected": {
+      "light": "#FFF7ED",
+      "dark": "#422A17"
+    },
+    "text/primary": {
+      "light": "#171717",
+      "dark": "#FAFAF9"
+    },
+    "text/secondary": {
+      "light": "#44403C",
+      "dark": "#D6D3D1"
+    },
+    "text/muted": {
+      "light": "#57534E",
+      "dark": "#A8A29E"
+    },
+    "border/default": {
+      "light": "#A8A29E",
+      "dark": "#78716C"
+    },
+    "border/subtle": {
+      "light": "#E7E5E4",
+      "dark": "#44403C"
+    },
+    "action/primary": {
+      "light": "#B54708",
+      "dark": "#FFB547"
+    },
+    "action/on-primary": {
+      "light": "#FFFFFF",
+      "dark": "#171717"
+    },
+    "action/pressed": {
+      "light": "#9A3412",
+      "dark": "#FFD080"
+    },
+    "focus/ring": {
+      "light": "#B54708",
+      "dark": "#FFB547"
+    },
+    "brand/accent": {
+      "light": "#FECF04",
+      "dark": "#FECF04"
+    },
+    "brand/on-accent": {
+      "light": "#171717",
+      "dark": "#171717"
+    },
+    "status/success": {
+      "light": "#3F6212",
+      "dark": "#BEF264"
+    },
+    "status/warning": {
+      "light": "#92400E",
+      "dark": "#FCD34D"
+    },
+    "status/error": {
+      "light": "#B91C1C",
+      "dark": "#FCA5A5"
+    },
+    "status/success-bg": {
+      "light": "#F7FEE7",
+      "dark": "#273617"
+    },
+    "status/warning-bg": {
+      "light": "#FFFBEB",
+      "dark": "#422A12"
+    },
+    "status/error-bg": {
+      "light": "#FEF2F2",
+      "dark": "#451C24"
+    },
+    "action/destructive": {
+      "light": "#B91C1C",
+      "dark": "#B91C1C"
+    },
+    "action/on-destructive": {
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF"
+    }
+  }
+}
