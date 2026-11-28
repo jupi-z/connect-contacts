@@ -37,3 +37,6 @@ Rust adds no user-facing feature and is limited to the deterministic contact pla
 
 ## Explicit exclusions
 Messaging, social feeds, recruitment, marketplace, offers/tenders, payments, premium subscriptions, company directories, cross-product integrations, national-scale rollout. See ROADMAP.md for noncommitted future ideas.
+
+## Approved MVP amendment — official contacts and permission setup
+See [OFFICIAL-CONTACTS.md](OFFICIAL-CONTACTS.md) for binding rules OC1–OC12. First-session optional setup, official registry pinned in directory, individually user-directed saving, normal sync independent; automatic official group sync disabled unless explicit separate consent and store/platform/legal gate. App remains usable after refusal; no new routes or commercial features. Shared 500 managed cap. This supersedes any earlier inconsistent first-use permission timing. Acceptance M5 remains unchanged for ordinary sync.
