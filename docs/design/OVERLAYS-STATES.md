@@ -46,3 +46,6 @@ Every family uses actual server/OS state; representative frame + component varia
 | S20 | Deletion completed M15/W02 | "Votre compte a été supprimé." / "Retour à la connexion" only server-confirmed |
 
 Additional component-level variants: disabled/focus/error/form invalid, auth role denied, SMS send blocked/rate limit, account linking conflict, QR copied, report receipt, moderation conflict, offline cache expired, consent pending. Use existing families (no new route). All destructive actions must recheck authorization at execution, not just design-time.
+
+## Binding v1.3 amendment
+Extend D06/D07/D09/D10/D15 and existing S09–S17 per [OFFICIAL-CONTACTS-UX.md](OFFICIAL-CONTACTS-UX.md). Permission denied/limited/revoked never blocks directory/account. Official group mode conditional, not default. Reuse existing families.
