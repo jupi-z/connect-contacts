@@ -23,3 +23,6 @@ WebHeader; title "Informations légales"; tabs/anchors "Confidentialité", "Cond
 
 ## Brand integration rule (v1.2)
 All logo or wordmark placements must use the faithfully reconstructed Concept 3 native vector assets defined in BRAND-ASSETS.md, only after brand QA. The original raster is for reference only. Do not redesign the logo or use the Monarque Connect butterfly. All existing routes, content and interaction specifications remain unchanged.
+
+## Binding v1.3 amendment
+W03 includes draft official-contact and one-way sync disclosure per [OFFICIAL-CONTACTS-UX.md](OFFICIAL-CONTACTS-UX.md) and ../OFFICIAL-CONTACTS.md; legal review pending. A01–A03 unchanged.
