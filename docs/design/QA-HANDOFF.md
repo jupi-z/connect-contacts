@@ -9,11 +9,17 @@
 - [ ] 22 profile fields, 8 mandatory for publication, 14 optional. This corrects earlier count; preserve product source.
 - [ ] Three root tabs only; no future feature routes.
 
+## Brand acceptance (mandatory before using logo)
+- [ ] Canonical reference available and checksum verified; original board confined to locked reference layer.
+- [ ] All six SVG assets specified in BRAND-ASSETS.md exported, vector-only, no embedded image/data URI/external font, and round-trip inspected.
+- [ ] Native Figma masters and variants created; compare overlays at 50% opacity and inspect proportions, letterforms, gradients and small sizes; document differences.
+- [ ] Only validated SVG/native vectors used in product frames; warm semantic palette unchanged; no temporary logo or Monarque Connect butterfly substituted.
+
 ## Visual and accessibility review
 - [ ] Semantic tokens bound to master components; no detached instances except justified; editable Auto Layout, variants, consistent icons/typography.
 - [ ] Light/dark contrast checked; text scale and long content, touch targets >=48; focus order, keyboard/scroll, safe areas, screen-reader names/announcements annotated.
 - [ ] Inspect every canonical frame at normal scale; no overlap, truncation of essential copy, orphan labels, misalignment, horizontal overflow, obscured primary CTA. Check compact and tablet frames; use actual rendered inspection not only layer counts.
-- [ ] No real PII; placeholder legal/support/brand assets recorded; no fake badges, fake live links, false verification, impossible sync behavior.
+- [ ] No real PII; placeholder legal/support assets and any unresolved brand dependency recorded; no fake badges, fake live links, false verification, impossible sync behavior.
 
 ## Functional traceability
 | Product criterion | Design surfaces |
@@ -31,6 +37,6 @@
 Do not claim functional implementation/testing from Figma alone.
 
 ## Developer handoff
-Return file URL and links to Foundations, Components, Light/Dark, Admin, Public, States, prototype starts. Deliver a frame inventory (ID, node link, variant, route, owner, acceptance criterion); semantic token export with hex/light/dark/type/spacing/radii; Flutter mapping (theme extension, widget names, navigation, field validation, accessibility labels, native platform notes); component and state list, icon/font provenance and asset rights; review screenshots of key frames; unresolved blockers and deviations with rationale. Example widget names: AppShell, ContactRow, ProfileHeader, SyncStatusCard, ScopeSelector, ConsentSwitchRow, AsyncState, ConfirmDialog; do not introduce extra libraries or claim code written. Export editable SVG icons only where needed, not rasterized UI.
+Return file URL and links to Foundations, Components, Light/Dark, Admin, Public, States, prototype starts. Deliver a frame inventory (ID, node link, variant, route, owner, acceptance criterion); semantic token export with hex/light/dark/type/spacing/radii; Flutter mapping (theme extension, widget names, navigation, field validation, accessibility labels, native platform notes); component and state list, icon/font provenance and asset rights; review screenshots of key frames; unresolved blockers and deviations with rationale. Example widget names: AppShell, ContactRow, ProfileHeader, SyncStatusCard, ScopeSelector, ConsentSwitchRow, AsyncState, ConfirmDialog; do not introduce extra libraries or claim code written. Export all six required logo SVGs and editable SVG icons where needed, not rasterized UI.
 
 Before delivery, mark each checklist item pass/fail/not run with evidence. Record final Figma file URL and spec commit in a handoff report on design branch if permitted. Owner review required before main merge. If Figma lacks capability for a variant or interaction, document limitation and supply annotated design, never silently omit.
