@@ -47,3 +47,7 @@ Back; title "Professionnels bloqués"; intro "Les restrictions d’accès s’ap
 
 ## M15 — Supprimer mon compte
 Back; title "Supprimer mon compte"; danger icon; H1 "Cette action est définitive."; bullets "Votre fiche sera retirée de l’annuaire.", "Vos données seront supprimées selon la politique de conservation applicable.", "Les contacts gérés sur cet appareil seront retirés si les autorisations le permettent." Explain independent copies cannot be recalled, offline data cleanup may be delayed. Link W03. Explicit unchecked confirmation "Je comprends les conséquences de la suppression." CTA destructive "Supprimer mon compte" -> D14 reauthentication -> pending state -> success M01 or error with retry. Secondary "Conserver mon compte" -> M12. No deletion until confirmation/auth; no fake success. S09/S19/S20.
+
+
+## Brand integration rule (v1.2)
+All logo or wordmark placements must use the faithfully reconstructed Concept 3 native vector assets defined in BRAND-ASSETS.md, only after brand QA. The original raster is for reference only. Do not redesign the logo or use the Monarque Connect butterfly. All existing routes, content and interaction specifications remain unchanged.
