@@ -20,6 +20,8 @@ The hosted service is intended to be operated by Monarque Group S.A.S. under an 
 ## Start here
 - [MVP specification](docs/PRODUCT.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Rust core contract and adoption gate](docs/RUST-CORE.md)
+- [ADR 0001: bounded Rust adoption](docs/adr/0001-rust-core.md)
 - [Implementation plan](docs/DELIVERY.md)
 - [Future roadmap](docs/ROADMAP.md)
 - [Privacy and security requirements](docs/PRIVACY.md)
@@ -27,7 +29,7 @@ The hosted service is intended to be operated by Monarque Group S.A.S. under an 
 - [Contributing](CONTRIBUTING.md)
 
 ## Development
-The application has not yet been scaffolded. The implementation plan defines the intended Flutter for Android and iOS, and Firebase stack. Setup commands and reproducible build instructions must be added with the first implementation PR; no cloud credentials are included here.
+The application has not yet been scaffolded. The implementation plan defines Flutter/Dart for Android and iOS, Firebase, and a small gated Rust core for deterministic contact reconciliation. No performance gain is claimed before measurement. Setup commands and reproducible build instructions must be added with the first implementation PR; no cloud credentials are included here.
 
 ## Licensing
 Copyright © 2026 Ameno Kizele. Original project code is offered under [AGPL-3.0-only](LICENSE), with a separate commercial licensing option for code for which the rights holder can grant such rights. See [LICENSING.md](LICENSING.md) and [COPYRIGHT.md](COPYRIGHT.md). Third-party dependencies remain subject to their own licenses. This public source code does not include or grant access to production data, credentials or services.

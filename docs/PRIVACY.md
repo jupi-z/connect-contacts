@@ -11,6 +11,9 @@ This is a design checklist, not a final legal privacy notice. Confirm applicable
 ## Technical controls
 Deny-by-default rules; server-side auth/authorization and validation, custom claims set by trusted admin process only, restricted storage uploads with size/type limits, sanitized links and text, secure transport, restricted service accounts and private secret storage. App Check where feasible. Negative tests for revoked/blocked/suspended users, unauthorized reads, privilege escalation, malicious uploads, enumeration and data deletion. Treat cached PII as sensitive; clear on logout/deletion, expire offline caches, never sync unauthorized stale entries.
 
+## Rust / FFI boundary
+Planner receives only bounded account-scoped opaque UID/version/fingerprint metadata for authorized desired records and demonstrably managed mappings. No names, raw phone numbers, tokens, full address book, logging or persistence in Rust. Opaque identifiers remain potentially personal data; do not log them. Dart validates generation, consent, permissions, ownership and record preconditions before applying any output. On error, partial snapshot or stale authorization: no destructive writes. Generated native glue and transitive dependencies remain security review targets; memory safety is not authorization. See RUST-CORE.md.
+
 ## Deletion and transparency
 Implement in-app deletion and accessible web request mechanism, with identity verification and idempotent server-side cascade: unpublish, revoke access, delete photos, private data and auth identity, remove local cache and reconcile tombstones. Document backup expiration and any legally required retention with purpose and duration; do not promise instantaneous removal from offline devices. Provide privacy policy, Google Play Data safety declaration and consent disclosures before launch. Establish verified support/privacy contact privately before publication.
 

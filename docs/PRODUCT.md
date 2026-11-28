@@ -22,12 +22,15 @@ Required to publish: given name, family name, profession/function, sector, count
 | M2 | Required fields validated; user can preview/edit; no unconsented listing. |
 | M3 | SMS verification linked to UID; phone changes invalidate verification; no fake verified state; errors recoverable. |
 | M4 | Search returns only authorized active projections, bounded and paginated; blocked/suspended/deleted profiles excluded. |
-| M5 | On real Android and iOS devices, consented sync inserts, updates and removes only demonstrably app-managed contacts; rerun is idempotent; duplicates, limited access and permission denial handled; cap enforced. Platform-specific acceptance is required before declaring that platform supported. |
+| M5 | On real Android and iOS devices, consented sync inserts, updates and removes only demonstrably app-managed contacts; rerun is idempotent; duplicates, limited access and permission denial handled; cap enforced. Platform-specific acceptance is required before declaring that platform supported. Planner implementation is independent of this criterion; Rust must meet docs/RUST-CORE.md or be deferred. |
 | M6 | QR resolves permitted profile; vCard contains only visible fields; no unauthorized access from link. |
 | M7 | Withdrawal/deletion hides profile; managed copies reconcile on online refresh; account and stored data deleted with documented retention; web deletion route functional. |
 | M8 | Admin role enforced server-side; report/suspend/reinstate audited; ordinary users cannot gain admin rights. |
 | M9 | Network loss, offline cache, retry, error and empty states tested; no destructive sync on transient failure. |
 | M10 | French UI, accessible labels, scalable text, confirmation for destructive actions; source/license link and privacy disclosure accessible. |
+
+## Implementation constraint
+Rust adds no user-facing feature and is limited to the deterministic contact planner. Do not reduce consent, safety or reliability to retain Rust. Android minimum pilot gate and the 31 December target remain unchanged.
 
 ## Pilot hypotheses (not forecasts)
 30-day test: 500 enrolled professionals, 80% complete profiles, 30% report at least one new professional contact. Measure only with consent and minimal aggregate data. No new product features to chase targets. Paid spend requires approval.

@@ -9,6 +9,8 @@
 **/key.properties
 *.jks
 *.keystore
+# Rust build artifacts (commit Cargo.lock and pinned toolchain when scaffolded)
+**/target/
 # Secrets / environment
 .env
 .env.*

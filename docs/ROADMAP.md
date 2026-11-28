@@ -10,6 +10,9 @@ This document records possibilities, not commitments. No implementation before t
 | 4 — ecosystem | MonarqueAuth optional integration, Connect API/webhooks, opt-in Zamurek and HappiGuest referrals, business tools and integrations | independent identity preserved, consent, agreements, stable APIs |
 | 5 — expansion | additional provinces and African countries, regional phone/address formats, local language support, partner networks | demonstrated retention, local legal and operational readiness |
 
+## Potential future Rust work (not committed)
+Only after profiling and demonstrated need: larger local indexes, richer phone normalization, deduplication heuristics, vCard parser or reuse of pure crate in other products under appropriate licensing. Rust backend, custom cryptography and new native services are explicitly outside MVP. Each extension needs separate ADR, benchmarks, dependency/license review and owner approval. Do not build placeholders.
+
 ## Evolution guardrails
 Android and iOS are MVP architecture targets, not roadmap features; any blocked iOS distribution or validation remains a tracked release dependency, not an invitation to expand the product scope. Free core profile/directory/sync is the initial product principle. Never monetize raw contact lists. Premium prices and conversion rates remain hypotheses. No mandatory migrations to other Monarque services. No social feed or speculative microservices without evidence. Retain UID stability, schema versioning, portable domain model and migration tests; do not build unused future modules today.
 
