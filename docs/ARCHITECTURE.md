@@ -45,3 +45,6 @@ Emulator tests first; synthetic fixtures. CI runs dart format --output=none --se
 - https://developer.apple.com/programs/
 
 A macOS/Xcode environment is needed for iOS build and testing. Apple Developer Program membership is normally USD 99/year (regional pricing/tax may vary); no enrollment or spend without approval. Review AGPL and App Store distribution terms; the rights holder may grant an appropriate separate commercial distribution license where all rights are held. This does not change the public source grant. Do not publish until store and licensing requirements are satisfied.
+
+## Official registry and consent amendment
+[OFFICIAL-CONTACTS.md](OFFICIAL-CONTACTS.md) defines officialContacts, authorized admin script, public projection, per-device purpose-specific consent and local ownership mapping. No new service or Rust module. Do not enumerate unrelated contacts; use exact proven-managed records only. System-directed official saves by default; optional managed official mode feature-gated, with shared 500 limit.
