@@ -1,0 +1,366 @@
+[
+  {
+    "id": "g0",
+    "stops": [
+      {
+        "offset": 0,
+        "color": "#FFCB00"
+      },
+      {
+        "offset": 0.6,
+        "color": "#FFB700"
+      },
+      {
+        "offset": 1,
+        "color": "#FFBE00"
+      }
+    ]
+  },
+  {
+    "id": "g1",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#FE8003"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#FD7501"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FA5E02"
+      },
+      {
+        "offset": 0.5,
+        "color": "#F65101"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#F44B02"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#F55601"
+      },
+      {
+        "offset": 1.0,
+        "color": "#F36001"
+      }
+    ]
+  },
+  {
+    "id": "g2",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#FEBB04"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#FEAE02"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FDA802"
+      },
+      {
+        "offset": 0.5,
+        "color": "#FEAA02"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#FEA002"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#FE9301"
+      },
+      {
+        "offset": 1.0,
+        "color": "#FD8803"
+      }
+    ]
+  },
+  {
+    "id": "g3",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#FFB501"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#FEAE02"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FE8801"
+      },
+      {
+        "offset": 0.5,
+        "color": "#FD6501"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#F65202"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#EA3A01"
+      },
+      {
+        "offset": 1.0,
+        "color": "#E42502"
+      }
+    ]
+  },
+  {
+    "id": "g4",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#FDA30C"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#FE9D05"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FD9803"
+      },
+      {
+        "offset": 0.5,
+        "color": "#FD9202"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#FD8802"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#FD7C01"
+      },
+      {
+        "offset": 1.0,
+        "color": "#FB7808"
+      }
+    ]
+  },
+  {
+    "id": "g5",
+    "stops": [
+      {
+        "offset": 0,
+        "color": "#FFCB00"
+      },
+      {
+        "offset": 0.6,
+        "color": "#FFB700"
+      },
+      {
+        "offset": 1,
+        "color": "#FFBE00"
+      }
+    ]
+  },
+  {
+    "id": "g6",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#F44B03"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#EF4402"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#EB3D01"
+      },
+      {
+        "offset": 0.5,
+        "color": "#E73301"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#E42A02"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#E12003"
+      },
+      {
+        "offset": 1.0,
+        "color": "#E01B06"
+      }
+    ]
+  },
+  {
+    "id": "g7",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#F45003"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#ED4201"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#EA3C01"
+      },
+      {
+        "offset": 0.5,
+        "color": "#E73301"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#E22802"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#E01F02"
+      },
+      {
+        "offset": 1.0,
+        "color": "#DE1A02"
+      }
+    ]
+  },
+  {
+    "id": "g8",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#F75106"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#F95402"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FB5C02"
+      },
+      {
+        "offset": 0.5,
+        "color": "#FD6502"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#FD6E02"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#FE7703"
+      },
+      {
+        "offset": 1.0,
+        "color": "#FE7D05"
+      }
+    ]
+  },
+  {
+    "id": "g9",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#F75106"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#F95402"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FB5C02"
+      },
+      {
+        "offset": 0.5,
+        "color": "#FD6402"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#FD6D02"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#FE7603"
+      },
+      {
+        "offset": 1.0,
+        "color": "#FF7B03"
+      }
+    ]
+  },
+  {
+    "id": "g10",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#FA6305"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#FD6D01"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FE7601"
+      },
+      {
+        "offset": 0.5,
+        "color": "#FE7F02"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#FF8903"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#FF9202"
+      },
+      {
+        "offset": 1.0,
+        "color": "#FE9605"
+      }
+    ]
+  },
+  {
+    "id": "g11",
+    "stops": [
+      {
+        "offset": 0.0,
+        "color": "#FC7805"
+      },
+      {
+        "offset": 0.1667,
+        "color": "#FD7E00"
+      },
+      {
+        "offset": 0.3333,
+        "color": "#FD8802"
+      },
+      {
+        "offset": 0.5,
+        "color": "#FD9202"
+      },
+      {
+        "offset": 0.6667,
+        "color": "#FD9703"
+      },
+      {
+        "offset": 0.8333,
+        "color": "#FD9D03"
+      },
+      {
+        "offset": 1.0,
+        "color": "#FEA307"
+      }
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "file": "connect-contacts-app-icon.svg",
+    "sha256": "8dc5bd32707232dd4af326a1b187c5ca59fb6f9992421cf17b243cddca066ada",
+    "bytes": 8648,
+    "paths": 1,
+    "gradients": 1,
+    "forbidden": [],
+    "external_references": false
+  },
+  {
+    "file": "connect-contacts-lockup-color.svg",
+    "sha256": "3cff5cac3090f13f4ed4ea78bf196204243e2de75fb8ce0799247ce2bf5ea6e1",
+    "bytes": 36488,
+    "paths": 26,
+    "gradients": 13,
+    "forbidden": [],
+    "external_references": false
+  },
+  {
+    "file": "connect-contacts-lockup-dark.svg",
+    "sha256": "7cba1259def45d2486518c59b840a161fbf60b6b2947154729188a26b852081e",
+    "bytes": 36488,
+    "paths": 26,
+    "gradients": 13,
+    "forbidden": [],
+    "external_references": false
+  },
+  {
+    "file": "connect-contacts-lockup-mono-black.svg",
+    "sha256": "706ba9deb3c40fb1cc3fbeb40e510ee9588b08994d1d24a59e2d04b50fc46551",
+    "bytes": 15889,
+    "paths": 1,
+    "gradients": 0,
+    "forbidden": [],
+    "external_references": false
+  },
+  {
+    "file": "connect-contacts-lockup-mono-white.svg",
+    "sha256": "44eea06a919463c9b74d95e1737328d4ffbbf29b72ab0a78ad11a85ddd4b7978",
+    "bytes": 15891,
+    "paths": 1,
+    "gradients": 0,
+    "forbidden": [],
+    "external_references": false
+  },
+  {
+    "file": "connect-contacts-symbol-color.svg",
+    "sha256": "2316e2f30ece0e9ce80d82ef27158bb3734f4626c01db08759376be2cdef0c11",
+    "bytes": 24106,
+    "paths": 11,
+    "gradients": 13,
+    "forbidden": [],
+    "external_references": false
+  }
+]
