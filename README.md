@@ -35,3 +35,6 @@ The application has not yet been scaffolded. The implementation plan defines Flu
 Copyright © 2026 Ameno Kizele. Original project code is offered under [AGPL-3.0-only](LICENSE), with a separate commercial licensing option for code for which the rights holder can grant such rights. See [LICENSING.md](LICENSING.md) and [COPYRIGHT.md](COPYRIGHT.md). Third-party dependencies remain subject to their own licenses. This public source code does not include or grant access to production data, credentials or services.
 
 No affiliation with or endorsement by Google is implied.
+
+## Official contacts and privacy
+See [official contacts and one-way sync](docs/OFFICIAL-CONTACTS.md): featured official profiles, optional user-directed saving and no collection of personal address books. Permissions are optional for use of directory/account; native sync requires applicable authorization.
