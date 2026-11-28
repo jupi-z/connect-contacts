@@ -27,3 +27,6 @@ References:
 - https://support.google.com/googleplay/android-developer/answer/13327111
 - https://support.google.com/googleplay/android-developer/answer/16558241
 - https://firebase.google.com/docs/auth/flutter/phone-auth
+
+## Official registry and first-session permissions
+[OFFICIAL-CONTACTS.md](OFFICIAL-CONTACTS.md) is binding. No compulsory marketing contacts, bundling consent, broad permission for promotion, phonebook ingestion, or app lockout. Explicit purpose-specific disclosures; user-directed system save alternative, withdrawal, manual deletion exclusion, no SDK collection. Verify store requirements and legal notice before release.
