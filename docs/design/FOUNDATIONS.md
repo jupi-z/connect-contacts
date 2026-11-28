@@ -3,32 +3,39 @@
 ## Direction
 A calm, high-trust professional utility: white space, crisp typography, flat surfaces, minimal separators, one primary action per screen. No gradients, decorative glass, excessive shadows, gratuitous illustrations or social-media visual language. Use a temporary wordmark "Connect Contacts" in Inter Semibold (24/32), optional simple outline contact-card icon, until the owner supplies approved brand assets. Label as provisional in cover/handoff only. Do not use Monarque Connect logo without verifying rights and approved variant. No proprietary third-party marks except approved Google/Apple sign-in assets per vendor branding rules.
 
+## Brand reference and palette (v1.1 — owner-supplied Monarque Connect logo)
+The owner supplied the Monarque Connect butterfly/circuit logo in the design discussion on 2026-11-28 and directed use of its palette. Representative sampled chromatic clusters from the provided PNG: orange #FC8707, golden yellow #FECF04, red-orange #FE3401, red #F51907, green #598E12. Near-black #151515 is an approximate neutral. These are reference samples, not an official brand standards sheet; the source contains gradients. Use the original brand colors for small accent/brand assets, not as the default UI foreground. The original logo image itself has not been added to Git; request the approved asset from the owner if needed. Do not assume the Monarque Connect logo is the final Connect Contacts logo; retain temporary wordmark and outline contact icon until approved.
+
+**Visual rule:** warm white/stone neutrals and near-black surfaces dominate. Burnt orange is the only primary interaction hue in light mode; amber-orange in dark mode. Gold is a restrained brand accent with dark text, never yellow text on white. Green is reserved for positive states; red for destructive/error states. Amber warnings use icon + explicit copy distinct from primary action. No blue accent remains from earlier conceptual previews. Provider logos retain their required branding. Do not reproduce the logo's full gradients throughout the UI, assign one bright color per tab, or use saturated rainbow cards. Maintain the earlier minimal, professional direction. Use a single warm active navigation indicator and primary CTA. For avatars use warm subtle neutrals, not multicolor decoration.
+
 ## Variables (hex)
 | Semantic | Light | Dark |
 |---|---|---|
-| bg/canvas | #FFFFFF | #0F172A |
-| bg/subtle | #F8FAFC | #111827 |
-| bg/surface | #FFFFFF | #1E293B |
-| bg/selected | #EFF6FF | #1E3A5F |
-| text/primary | #0F172A | #F8FAFC |
-| text/secondary | #475569 | #CBD5E1 |
-| text/muted | #64748B | #94A3B8 |
-| border/default | #CBD5E1 | #64748B |
-| border/subtle | #E2E8F0 | #334155 |
-| action/primary | #2563EB | #60A5FA |
-| action/on-primary | #FFFFFF | #0F172A |
-| action/pressed | #1D4ED8 | #93C5FD |
-| focus/ring | #2563EB | #93C5FD |
-| status/success | #15803D | #86EFAC |
+| bg/canvas | #FFFFFF | #171717 |
+| bg/subtle | #FAFAF9 | #1C1917 |
+| bg/surface | #FFFFFF | #292524 |
+| bg/selected | #FFF7ED | #422A17 |
+| text/primary | #171717 | #FAFAF9 |
+| text/secondary | #44403C | #D6D3D1 |
+| text/muted | #57534E | #A8A29E |
+| border/default | #A8A29E | #78716C |
+| border/subtle | #E7E5E4 | #44403C |
+| action/primary | #B54708 | #FFB547 |
+| action/on-primary | #FFFFFF | #171717 |
+| action/pressed | #9A3412 | #FFD080 |
+| focus/ring | #B54708 | #FFB547 |
+| brand/accent | #FECF04 | #FECF04 |
+| brand/on-accent | #171717 | #171717 |
+| status/success | #3F6212 | #BEF264 |
 | status/warning | #92400E | #FCD34D |
 | status/error | #B91C1C | #FCA5A5 |
-| status/success-bg | #F0FDF4 | #153A2A |
+| status/success-bg | #F7FEE7 | #273617 |
 | status/warning-bg | #FFFBEB | #422A12 |
 | status/error-bg | #FEF2F2 | #451C24 |
 | action/destructive | #B91C1C | #B91C1C |
 | action/on-destructive | #FFFFFF | #FFFFFF |
 
-The earlier palette was provisional; use this expanded semantic palette for both modes, with darker foreground status colors for legibility. Verify text contrast (target WCAG AA 4.5:1 normal, 3:1 large; nontext indicators 3:1 where applicable). If failure adjust semantic token, not random instances. Disabled state: muted text and subtle fill, not color alone. Focus visible. Status always text + icon.
+The canonical palette is also available in [COLOR-TOKENS.json](COLOR-TOKENS.json). Bind all Figma components and both modes to semantic variables. Primary button contrast calculated using WCAG relative luminance: light #FFFFFF on #B54708 = 5.43:1; dark #171717 on #FFB547 = 10.20:1. These are calculated pair checks, not a full accessibility audit. Verify every foreground/background pairing (WCAG AA target 4.5:1 normal, 3:1 large and applicable nontext indicators); adjust semantic tokens consistently if needed. Avoid relying on subtle borders alone for identifying inputs; ensure a compliant boundary or other visual cue. Disabled state: muted text and subtle fill, not color alone. Focus visible. Status always text + icon. Reference: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 
 ## Typography and dimensions
 Inter (verify availability and license; system sans fallback only if unavailable, document). Display 32/40 semibold; H1 24/32 semibold; H2 20/28 semibold; H3 16/24 semibold; body 16/24 regular; body-sm 14/20; label 14/20 medium; caption 12/16 (never essential instruction in tiny text); button 16/24 semibold. No body copy below 14. Numbers tabular where useful. French accents, case sentence, no all caps except short metadata. Allow text scale 200% without obscuring actions; labels wrap.
