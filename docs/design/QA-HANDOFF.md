@@ -40,3 +40,8 @@ Do not claim functional implementation/testing from Figma alone.
 Return file URL and links to Foundations, Components, Light/Dark, Admin, Public, States, prototype starts. Deliver a frame inventory (ID, node link, variant, route, owner, acceptance criterion); semantic token export with hex/light/dark/type/spacing/radii; Flutter mapping (theme extension, widget names, navigation, field validation, accessibility labels, native platform notes); component and state list, icon/font provenance and asset rights; review screenshots of key frames; unresolved blockers and deviations with rationale. Example widget names: AppShell, ContactRow, ProfileHeader, SyncStatusCard, ScopeSelector, ConsentSwitchRow, AsyncState, ConfirmDialog; do not introduce extra libraries or claim code written. Export all six required logo SVGs and editable SVG icons where needed, not rasterized UI.
 
 Before delivery, mark each checklist item pass/fail/not run with evidence. Record final Figma file URL and spec commit in a handoff report on design branch if permitted. Owner review required before main merge. If Figma lacks capability for a variant or interaction, document limitation and supply annotated design, never silently omit.
+
+## v1.3 additional acceptance
+- [ ] 8 named Light/Dark review variants (16 frames) in OFFICIAL-CONTACTS-UX.md; affected canonical routes/overlays updated in place.
+- [ ] First-session skip/deny/limited paths work; independent opt-in, no forced or prechecked consent; normal sync independent; official group conditional only.
+- [ ] Official affiliation, individual native save, withdrawal/exclusion, combined cap, no false claims and account deletion reachable. OC1–OC12 design traceability documented; actual device tests not claimed.
