@@ -18,3 +18,6 @@ P11 Web deletion: W03 -> W02 -> identity confirmation -> pending -> confirmed re
 P12 Resilience: M05 offline S09, M09 running -> S15 partial -> safe resume, M10 permission limited -> D15, M06 S18. No mutation on stale snapshot; no fabricated activity.
 
 Prototype uses static synthetic state transitions, not actual backend. Label demo interactions in annotations. Use transitions 150–200ms ease-out or instant, reduced-motion alternative; no decorative complex animation. Every back/close/cancel works. Screen route IDs and widget mapping documented in handoff.
+
+## Binding v1.3 amendment
+Extend existing P01/P02/P03/P04/P05/P06/P09/P12 branches as specified in [OFFICIAL-CONTACTS-UX.md](OFFICIAL-CONTACTS-UX.md). M02 setup is a substep, not new route. Skip/deny proceeds to profile/directory; no repeated forced prompts. Official individual saving never requires group consent.
