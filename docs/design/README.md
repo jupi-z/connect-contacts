@@ -1,6 +1,9 @@
-# Connect Contacts — Figma design handoff v1.2
+# Connect Contacts — Figma design handoff v1.3
 
 **Scope:** 21 logical screens (15 mobile, 3 administration web, 3 public web), 15 overlay families, 20 state families. Shared Android/iOS design. Target MVP: 31 December 2026. This is a design specification, not an implemented product or final legal notice.
+
+## Approved change v1.3 (apply before continuing)
+Read [OFFICIAL-CONTACTS-UX.md](OFFICIAL-CONTACTS-UX.md) and [product amendment](../OFFICIAL-CONTACTS.md). They supersede earlier M02 and permission timing and define 16 additional review variants; canonical counts unchanged.
 
 ## Read in order
 1. [FIGMA-AGENT.md](FIGMA-AGENT.md) — execution method and completion criteria.
