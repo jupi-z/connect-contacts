@@ -19,3 +19,6 @@ SIG-DEMO-001 Alex M., "Spam ou démarchage abusif", 28 nov. 2026, "En attente", 
 
 ## French vocabulary
 Use "Annuaire", "Synchronisation", "Mon profil", "Fiche professionnelle", "Contacts gérés", "Numéro vérifié", "Profil privé", "Publié", "En pause", "Professionnels bloqués", "Réessayer", "Annuler", "Enregistrer", "Confirmer", "Supprimer mon compte". Do not use "certifié" for phone verification, "amis", "followers", "match", "importer votre répertoire", "synchronisation permanente garantie" or "tous les contacts sans limite". Professional tone with vous, sentence case. Never say "vos données ont été supprimées" before confirmation.
+
+## Official registry demo fixtures v1.3
+Use approved names only: Ameno Kizele (founder), Monarque Group S.A.S., Monarque Connect, HappiGuest, Zamurek (affiliated services). No actual phone, email, or logo invented; masked placeholder and design-only annotations. Label affiliation, not verified credential. Group-mode example is conditional; baseline individual system save.
