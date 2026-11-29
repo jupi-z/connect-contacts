@@ -1,0 +1,114 @@
+{
+  "file": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5",
+  "components": [
+    {
+      "name": "Brand/Orbital network",
+      "nodeId": "75:160",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=75-160",
+      "flutterWidget": "OrbitalNetworkDecoration",
+      "contract": "Vector, decorative, excluded from semantics. Theme-aware stroke."
+    },
+    {
+      "name": "Illustration/Professional network",
+      "nodeId": "75:169",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=75-169",
+      "flutterWidget": "ProfessionalNetworkIllustration",
+      "contract": "Use for empty and unavailable states, with separate semantic title/body."
+    },
+    {
+      "name": "Illustration/Protected network",
+      "nodeId": "79:440",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=79-440",
+      "flutterWidget": "ProtectedNetworkIllustration",
+      "contract": "No blocked professional state."
+    },
+    {
+      "name": "Brand/MiniProfessional",
+      "nodeId": "78:423",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=78-423",
+      "flutterWidget": "MiniProfessionalCard",
+      "contract": "Name and Role text; nested Avatar.Initials."
+    },
+    {
+      "name": "Brand/Welcome network",
+      "nodeId": "78:429",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=78-429",
+      "flutterWidget": "WelcomeNetworkHero",
+      "contract": "Fixed editorial demo visual for M01; scale decorative geometry, wrap text."
+    },
+    {
+      "name": "WelcomeBenefit",
+      "nodeId": "92:674",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=92-674",
+      "flutterWidget": "WelcomeBenefitTile",
+      "contract": "Title, Body, Icon swap."
+    },
+    {
+      "name": "OfficialRegistryHeader",
+      "nodeId": "77:442",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=77-442",
+      "flutterWidget": "OfficialRegistryHeader",
+      "contract": "Label, Help, Show help. Preserve expand/hide actions."
+    },
+    {
+      "name": "OfficialProfileHeader",
+      "nodeId": "81:470",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=81-470",
+      "flutterWidget": "OfficialProfessionalHeader",
+      "contract": "Name, Affiliation, nested Official avatar.Initials; no verification badge."
+    },
+    {
+      "name": "FilterActionButton",
+      "nodeId": "80:461",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=80-461",
+      "flutterWidget": "DirectoryFilterButton",
+      "contract": "48 × 56 target, sliders vector icon."
+    },
+    {
+      "name": "CapacityMeter",
+      "nodeId": "84:479",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=84-479",
+      "flutterWidget": "ManagedCapacityMeter",
+      "contract": "Value variants: 0,1,240,247,248,252,253,500. Flutter uses actual managedCount / 500."
+    },
+    {
+      "name": "ContactRow/ManagedPending",
+      "nodeId": "77:416",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=77-416",
+      "flutterWidget": "ManagedContactRow",
+      "contract": "Context=ManagedPending; same Name, Subtitle, Metadata props; warning tone."
+    },
+    {
+      "name": "EmptyState/NoBlocked",
+      "nodeId": "79:453",
+      "link": "https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=79-453",
+      "flutterWidget": "BlockedContactsEmptyState",
+      "contract": "State=NoBlocked, Title and Body explicitly supplied."
+    }
+  ],
+  "modifiedMasterIds": [
+    "12:209",
+    "15:211",
+    "9:158",
+    "12:178",
+    "20:281",
+    "12:302",
+    "9:2",
+    "12:76",
+    "12:63",
+    "12:381",
+    "12:334",
+    "12:246",
+    "12:484",
+    "12:472",
+    "25:342",
+    "25:345",
+    "20:305"
+  ],
+  "notes": [
+    "These are implementation mappings, not a published Code Connect registry.",
+    "Existing canonical frame IDs and original master references remain valid.",
+    "A variant switch must retain the text property bindings and per-instance overrides.",
+    "OfficialContactRow: supply the nested avatar initials and affiliation independently of its Name."
+  ]
+}

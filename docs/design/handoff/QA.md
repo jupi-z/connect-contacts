@@ -27,3 +27,7 @@
 | OC10 | M10 cap, S17 and D07 conditional preview | Test deduplication, truncation and existing selections |
 | OC11 | M12/M15 and W02, P09/P11 | Verify support and deletion without Contacts permission |
 | OC12 | Figma audit and policy gates documented in the product source | Collect real-device and store review evidence before release |
+
+## Actualisation phase 2 — 29 novembre 2026
+
+Le rapport courant de la direction artistique est [WARM-NETWORK-QA.md](WARM-NETWORK-QA.md), accompagné des relevés JSON. Il distingue contrôles de structure, revue visuelle et tests non exécutés. Les résultats historiques ci-dessus ne constituent pas une validation des nouvelles compositions en mode Présentation. Le lecteur reste sur « Loading » ; les 12 parcours ne sont donc pas déclarés testés de bout en bout.

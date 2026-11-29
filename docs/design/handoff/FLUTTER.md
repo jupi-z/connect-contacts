@@ -72,3 +72,28 @@ Keep consent per purpose and device. Official individual saving uses the system 
 - Concept 3 supplied by Ameno Kizele. See [vector exports](../assets/vector/) and [brand QA](BRAND-QA.md).
 - UI icons use [Lucide](https://github.com/lucide-icons/lucide), package version 1.8.0 from the design workspace, with ISC and applicable Feather MIT notices.
 - Product type uses [Inter](https://github.com/rsms/inter), SIL OFL. Google and Apple sign-in marks follow their provider references: [Google Identity branding](https://developers.google.com/identity/branding-guidelines) and [Apple Sign in with Apple](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple/).
+
+## Warm Professional Network — contrat visuel phase 2
+
+Cette mise à jour ajoute une couche graphique au MVP v1.3, sans nouvelles routes ni nouvelles permissions. Les correspondances détaillées et références Figma sont dans `warm-network-components.json`. Ce tableau est un contrat de réalisation proposé ; aucune liaison Code Connect publiée n’est revendiquée.
+
+| Figma | Réalisation Flutter attendue |
+| --- | --- |
+| Brand/Orbital network 75:160 | Vector/SvgPicture décoratif, `ExcludeSemantics`, couleur selon le thème ; ne pas l’aplatir dans une capture d’écran. |
+| ProfileHeader 12:209 | Identité en Column, nom extensible, avatar arrondi et motif ancré en haut à droite. |
+| OfficialProfileHeader 81:470 | Identité officielle, nom/affiliation extensibles, initiales explicites ; aucune vérification déduite de l’affiliation. |
+| CapacityMeter 84:479 | Fraction `managedCount / 500`, bornée 0–1 ; les variantes Figma sont des fixtures. Ne pas quantifier une opération inconnue. |
+| WelcomeBenefit 92:674 | Row avec icône de 40 et Column de textes ; conserver le retour à la ligne et les libellés. |
+| OfficialRegistryHeader 77:442 | Ligne extensible avec motif, libellé et indication facultative ; conserver ouvrir/masquer le registre. |
+| ContactRow Context=ManagedPending 77:416 | Ligne compacte, métadonnée avertissement ; conserver nom, sous-titre et statut par instance. |
+| EmptyState State=NoBlocked 79:453 | Illustration Protected network + titre et explication dédiés ; ne pas réutiliser les textes « aucun résultat ». |
+
+Sur mobile 360–430 : padding des filtres 4, largeur égale des trois filtres, recherche flexible et action filtres 48 × 56. Tous les textes s’étendent verticalement. Ne pas fixer la hauteur des noms ni celle de la ligne d’affiliation. Le formulaire conserve ses 22 champs et ses règles de publication. Le menu inférieur garde trois destinations et un repère de sélection de 24 × 3.
+
+En sombre, appliquer les variables sémantiques, avec des surfaces chaudes différenciées. Le QR reste noir sur blanc et ne prend pas le thème sombre. Préserver la marge blanche ; remplacer le QR de démonstration par un QR encodant réellement le lien autorisé. Les icônes fournisseurs et leurs règles d’usage restent spécifiques.
+
+Le fond des overlays est #171717 à 45 %. Les bottom sheets s’ancrent en bas, les dialogues au centre ; le contenu long défile à l’intérieur. Le statut du compte et l’annuaire restent accessibles après refus, accès limité ou révocation. Les variantes collectives officielles restent conditionnelles : ne pas activer le flag ni précocher un accord pour reproduire une maquette d’exemple.
+
+Les six SVG de marque de `../assets/vector/` restent inchangés. Six SVG supplémentaires, trois signatures en deux thèmes, sont dans `../assets/warm-network/`. Leurs exports ont été réimportés dans Figma et inspectés ; aucun élément matriciel n’y est contenu.
+
+Limites vérifiées de la transmission : le lecteur Présentation n’a pas chargé ; les 12 parcours ne sont pas validés par une exécution complète. Les surfaces système des prototypes sont des simulations annotées. Les tests appareils, clavier, lecteur d’écran, texte à 200 %, décodage du QR réel et réponses API doivent être exécutés dans Flutter. Voir `WARM-NETWORK-QA.md`.

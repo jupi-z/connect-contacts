@@ -21,3 +21,7 @@ Authority: ../PRODUCT.md, ../PRIVACY.md, ../ARCHITECTURE.md, ../DELIVERY.md, ../
 Identity: creator and intended rights holder Ameno Kizele; intended service operator Monarque Group S.A.S.; AGPL-3.0-only + separately negotiated commercial terms. Do not call Monarque Group the software owner. No trademark registration or signed operator agreement claimed.
 
 Design-only branch; no implementation, credentials, deployment or financial commitment. Design decisions are baseline for review. Do not merge into main until owner approves. Concept 3 is approved; the original reference transfer and faithful vector reconstruction remain outstanding. Legal texts, live support URL and actual platform behavior require confirmation; use explicitly labeled design placeholders, never fictional legal or contact information.
+
+## Direction artistique phase 2
+
+La finition **Warm Professional Network / Orbite éditoriale** est documentée dans [ART-DIRECTION.md](ART-DIRECTION.md). Les comparaisons, références Figma, nouveaux vecteurs, contrats Flutter et résultats réels de contrôle sont accessibles depuis [handoff/README.md](handoff/README.md). Le périmètre MVP v1.3 demeure inchangé.

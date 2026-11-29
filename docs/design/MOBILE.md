@@ -54,3 +54,25 @@ All logo or wordmark placements must use the faithfully reconstructed Concept 3 
 
 ## Binding v1.3 amendment
 Apply [OFFICIAL-CONTACTS-UX.md](OFFICIAL-CONTACTS-UX.md) to M02/M05/M06/M09/M10/M11/M13. Where earlier copy differs, amendment wins. No forced permission, no hidden official contact writes.
+
+## Finition visuelle phase 2 — sans changement des règles MVP v1.3
+
+| Route | Évolution |
+| --- | --- |
+| M01 | Composition d’accueil, réseau de deux fiches vectorielles, actions fournisseurs conservées. |
+| M02 | Trois bénéfices via WelcomeBenefit ; registre compact à cinq entrées dans la configuration ; choix facultatifs indépendants. |
+| M03 | Groupes de champs sur surfaces distinctes ; champs et validation du référentiel conservés. |
+| M04 | Alignement inférieur des champs d’indicatif et de numéro, statut distinct de la vérification. |
+| M05 | Recherche et action filtres sur une ligne ; trois filtres lisibles à 360 px ; registre reconnaissable ; liste dense. |
+| M06 | En-tête d’identité et orbite discrète ; en-tête officiel sans badge de vérification. |
+| M07 | Carte personnelle, statut de publication et complétude hiérarchisés. |
+| M08 | Carte professionnelle compacte, QR sur blanc, partage dans une zone d’actions persistante. |
+| M09 | Nombre géré 32/36, capacité proportionnelle, orbite de synchronisation et distinction des états. |
+| M10 | Le mode manuel indique explicitement que les 248 contacts sont éligibles dans l’annuaire, avant la sélection des fiches. |
+| M11 | « À actualiser » utilise Context=ManagedPending et le ton avertissement ; autres statuts conservés. |
+| M12 | Paramètres regroupés par surfaces et sections. |
+| M13 | Visibilité/coordonnées personnelles séparées du répertoire de l’appareil et de la partie officielle conditionnelle. |
+| M14 | Illustration carnet + protection ; titre et explication spécifiques aux professionnels bloqués. |
+| M15 | Confirmation explicite, conséquences lisibles, actions destructives distinctes. |
+
+Ces règles s’appliquent aux deux thèmes, aux variantes et aux copies de prototype. Les identifiants canoniques sont conservés dans `handoff/frames.json`. La synchronisation officielle collective reste conditionnelle et OFF par défaut. Voir `ART-DIRECTION.md` et `handoff/warm-network-components.json`.

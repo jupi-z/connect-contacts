@@ -26,3 +26,11 @@ Design source commit: `9725d23c6c42b4bdae19a721a5c2ae8f3d27d458`. Concept 3 asse
 - [P12 · Erreurs et reprise](https://www.figma.com/proto/nSZSOW30apV6gGPNs8qHs5?page-id=2-10&node-id=38-1319&starting-point-node-id=38-1319)
 
 The prototype uses synthetic responses. The repository specifications govern behavior and copy, including [the v1.3 UX amendment](../OFFICIAL-CONTACTS-UX.md) and [the product rules](../../OFFICIAL-CONTACTS.md).
+
+## Direction artistique Warm Professional Network
+
+La direction retenue est **Orbite éditoriale**. [Règles](../ART-DIRECTION.md) · [Comparaisons avant/après](https://www.figma.com/design/nSZSOW30apV6gGPNs8qHs5?node-id=90-135) · [Rapport actuel](WARM-NETWORK-QA.md) · [Composants et widgets](warm-network-components.json) · [Inventaire actif](warm-network-inventory.json) · [Contrastes](warm-network-contrast.json).
+
+Les 39 maquettes principales, 16 variantes v1.3, six SVG du logo, deux thèmes et douze parcours sont conservés. Six SVG décoratifs supplémentaires sont dans `../assets/warm-network/`. Les nouveautés typographiques et dimensions sont dans `tokens.json`. Les archives antérieures se trouvent après les pages actives du fichier Figma.
+
+**Limite de recette :** le lecteur Présentation n’a pas chargé ; les 12 parcours n’ont pas été exécutés de bout en bout. Le graphe natif, les rendus et les exports ont été contrôlés selon le rapport. Les validations appareils et accessibilité Flutter restent à effectuer.

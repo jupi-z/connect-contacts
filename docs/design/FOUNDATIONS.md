@@ -74,3 +74,9 @@ Frames: mobile 390×844; compact 360×800; large 430×932; web 1440×1024, table
 | LegalContent | tabs, headings, readable paragraph style, placeholder marker in design only |
 
 Use Auto Layout and Fill/Hug constraints, variants and properties. Make each text label editable. Separate primitive vs semantic color variables; no unbound custom colors. Do not turn every list item into a card; use dividers. Use native OS permission and share surfaces, native provider branding. Respect platform-specific back gestures and dynamic safe areas.
+
+## Évolution visuelle — Warm Professional Network
+
+La [direction artistique phase 2](ART-DIRECTION.md) décrit la composition retenue et prévaut sur les anciennes règles visuelles divergentes. Les collections, leurs modes et leurs valeurs chromatiques restent inchangés. `handoff/tokens.json` ajoute les styles `Identity / Name` (28/32, Inter Semi Bold, −2 %) et `Data / Managed count` (32/36, Inter Semi Bold, −3 %) ainsi que les règles de dimensions des composants.
+
+Les en-têtes stratégiques utilisent `bg/selected`, les groupes de formulaire et paramètres `bg/surface`, le fond produit `bg/subtle`. Les motifs restent décoratifs. Boutons min. 52, autres cibles min. 48, avatars rayon 16, filtres padding horizontal 4. La jauge exprime la capacité réelle, pas l’avancement d’une opération. Les SVG supplémentaires sont dans `assets/warm-network/` ; les six SVG du logo dans `assets/vector/` sont conservés.

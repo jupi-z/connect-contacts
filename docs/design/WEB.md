@@ -26,3 +26,9 @@ All logo or wordmark placements must use the faithfully reconstructed Concept 3 
 
 ## Binding v1.3 amendment
 W03 includes draft official-contact and one-way sync disclosure per [OFFICIAL-CONTACTS-UX.md](OFFICIAL-CONTACTS-UX.md) and ../OFFICIAL-CONTACTS.md; legal review pending. A01–A03 unchanged.
+
+## Finition visuelle phase 2
+
+Le web reprend la direction `ART-DIRECTION.md` : W01 partage le même en-tête orbital que M06/M08 ; W02 garde une confirmation de suppression explicite et sobre ; W03 conserve les textes à valider et les sections légales lisibles. Aucun texte juridique réel, canal d’assistance ou numéro réel n’a été créé.
+
+L’administration utilise des compteurs sur surfaces blanches, des lignes de tableau aérées, une navigation latérale à accent chaud et un panneau Décision délimité. Les adaptations en cartes à 768 px et les pages publiques mobiles restent conservées. Les données restent celles des fixtures du référentiel. Les dimensions et identifiants sont dans `handoff/frames.json` ; le contrôle est dans `handoff/WARM-NETWORK-QA.md`.
