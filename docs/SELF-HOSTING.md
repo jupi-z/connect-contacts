@@ -44,6 +44,7 @@ Before real accounts or personal data:
 
 - Choose an operator-controlled server and a supported PostgreSQL 18 minor release. Document its physical jurisdiction, administrators, retention and incident contact.
 - Put a maintained reverse proxy in front of API and Keycloak, configure valid TLS certificates, HSTS, request limits, timeouts and a stable HTTPS OIDC issuer. Configure Keycloak in production mode with hostname strictness; remove `start-dev`, bootstrap admin credentials and direct public ports.
+- Keep `/health/live` and `/health/ready` on an operator-only network path where possible. `/health/ready` also applies a bounded per-process source-address limit; configure a global reverse-proxy limit because the in-process guard is not shared across API replicas.
 - Keep Postgres on a private network. Restrict inbound ports, apply host security updates, SSH key policy, firewall rules and least-privilege container execution. Pin reviewed image digests and update them through a documented maintenance window.
 - Set `NODE_ENV=production`, TLS-verified `DATABASE_URL`, exact `ALLOWED_ORIGINS`, `OIDC_ISSUER`/JWKS configuration, and appropriately sized DB pool. Never set a public wildcard CORS origin or trust proxy headers from the open Internet.
 - Configure secrets outside Compose and source control. Separate database, Keycloak admin, SMTP and SMS credentials.

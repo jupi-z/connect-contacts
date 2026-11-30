@@ -21,6 +21,7 @@ paths:
       summary: API and database readiness
       responses:
         '200': { description: Database is reachable }
+        '429': { description: Readiness probes are temporarily rate-limited per source address }
         '503': { description: Database is unavailable }
   /v1/me/profile:
     get:

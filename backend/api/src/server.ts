@@ -13,6 +13,29 @@ import { listModerationAudit, listModerationReports, reportProfile, resolveModer
 
 const app = Fastify({ logger: { redact: ['req.headers.authorization', 'req.headers.cookie'] }, bodyLimit: 1_048_576, trustProxy: config.trustedProxy });
 const identity = new WeakMap<FastifyRequest, Principal>();
+const healthProbeWindows = new Map<string, { windowStart: number; count: number }>();
+
+function enforceHealthProbeRateLimit(request: FastifyRequest, reply: import('fastify').FastifyReply): boolean {
+  const now = Date.now();
+  const windowStart = Math.floor(now / 60_000);
+  const key = request.ip;
+  let window = healthProbeWindows.get(key);
+
+  if (!window || window.windowStart !== windowStart) {
+    if (healthProbeWindows.size >= 10_000) {
+      const oldestKey = healthProbeWindows.keys().next().value;
+      if (oldestKey) healthProbeWindows.delete(oldestKey);
+    }
+    window = { windowStart, count: 0 };
+    healthProbeWindows.set(key, window);
+  }
+
+  window.count += 1;
+  if (window.count <= 60) return true;
+  reply.header('retry-after', String(60 - Math.floor((now % 60_000) / 1_000)));
+  reply.code(429).send({ status: 'rate-limited' });
+  return false;
+}
 
 app.addHook('onRequest', async (request, reply) => {
   const origin = request.headers.origin;
@@ -57,7 +80,8 @@ function route(method: 'GET' | 'POST', url: string, operation: string, limit: nu
 }
 
 app.get('/health/live', async () => ({ status: 'ok' }));
-app.get('/health/ready', async (_request, reply) => {
+app.get('/health/ready', async (request, reply) => {
+  if (!enforceHealthProbeRateLimit(request, reply)) return;
   try { await pool.query('SELECT 1'); return { status: 'ready' }; }
   catch { return reply.code(503).send({ status: 'unavailable' }); }
 });
