@@ -4,10 +4,10 @@ Status: accepted design direction; production adoption conditional on validation
 Date: 2026-11-28.
 
 ## Context
-Connect Contacts needs a small deterministic contact reconciliation engine across Android and iOS. At the 500-contact cap Dart is already credible; Rust performance and memory advantages are hypotheses, not project results. Deadline and privacy outrank technology selection.
+Connect Contacts needs a deterministic contact reconciliation engine across Android and iOS. The product does not impose a total contact cap; pagination and bounded planner batches control memory. Rust performance and memory advantages are hypotheses, not project results. Deadline and privacy outrank technology selection.
 
 ## Decision
-Use Flutter/Dart for UI, orchestration, authentication, Firebase, authorization and device writes. Evaluate one independent Rust crate, contacts-core, for pure reconciliation and duplicate UID validation; generated flutter_rust_bridge bindings behind a Dart SyncPlanner interface. No custom unsafe in the pure crate. Prefer standard library; add dependencies only for demonstrated need with license/security review. Phone normalization remains in existing vetted validation layer, not a duplicate implementation; phone is never profile identity. No Rust server, storage layer, crypto, vCard engine, search engine or platform SDK binding in MVP.
+Use Flutter/Dart for UI, orchestration, OIDC, authorization, API calls and device writes. Evaluate one independent Rust crate, contacts-core, for pure reconciliation and duplicate UID validation; generated flutter_rust_bridge bindings behind a Dart SyncPlanner interface. No custom unsafe in the pure crate. Prefer standard library; add dependencies only for demonstrated need with license/security review. Phone normalization remains in existing vetted validation layer, not a duplicate implementation; phone is never profile identity. No Rust server, storage layer, crypto, vCard engine, search engine or platform SDK binding in MVP.
 
 ## Alternatives
 - Dart only: lowest integration cost; contingency if Rust fails gate.
