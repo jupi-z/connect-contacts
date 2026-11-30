@@ -1,0 +1,28 @@
+{
+  "name": "connect-contacts-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "tsc -p backend/api/tsconfig.json",
+    "start": "node backend/api/dist/server.js",
+    "dev": "node --env-file-if-exists=.env --import tsx --watch backend/api/src/server.ts",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx scripts/db/migrate.ts",
+    "db:status": "node --env-file-if-exists=.env --import tsx scripts/db/status.ts",
+    "db:permissions": "node --env-file-if-exists=.env --import tsx scripts/db/permissions.ts",
+    "official-contact:upsert": "node scripts/admin/upsert-official-contact.mjs"
+  },
+  "dependencies": {
+    "fastify": "5.12.8",
+    "jose": "6.2.18",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

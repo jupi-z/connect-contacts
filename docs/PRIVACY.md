@@ -1,32 +1,46 @@
-# Privacy, security and abuse prevention — release requirements
+# Privacy, security and abuse prevention
 
-This is a design checklist, not a final legal privacy notice. Confirm applicable DRC digital/data protection law, cross-border hosting/processor terms, controller and processor responsibilities, retention and lawful basis with qualified counsel before real-user launch. Intended operator: Monarque Group S.A.S.; software rights holder: Ameno Kizele. Roles must be documented rather than inferred.
+This document defines engineering requirements; it is not the final privacy notice or a legal conclusion. Before onboarding real people, qualified counsel must review DRC requirements, the operator/data-controller roles, cross-border hosting and carrier routing, lawful basis, retention, processor terms and user-facing disclosures. Intended operator: Monarque Group S.A.S.; software rights holder: Ameno Kizele. Their roles must be documented separately.
 
-## Consent and data minimization
-- Explicit opt-in to listing, separate contact sharing and receiving/syncing; record version, scope, timestamp and withdrawal. Preview exactly what others can see. Default private; no bulk extraction or user address book uploads.
-- Verify phone possession via linked credential; never expose verification provider details or OTP. Explain Firebase phone processing and obtain appropriate consent before sending. Confirm DRC SMS availability, real delivery, abuse controls and billing before enabling production.
-- Avoid sensitive attributes and unnecessary tracking. Never log phone, email, OTP, profile text, or address book data. Use synthetic data in all public artifacts.
-- Clearly explain recipients can save, copy and retain details outside the app; revoke server access and reconcile managed contacts, but cannot recall independent copies. Prevent abusive requests using bounded pages, rate limits, quotas, anomaly signals and block/report; no claim scraping is impossible.
+## Sovereignty and data minimization
 
-## Technical controls
-Deny-by-default rules; server-side auth/authorization and validation, custom claims set by trusted admin process only, restricted storage uploads with size/type limits, sanitized links and text, secure transport, restricted service accounts and private secret storage. App Check where feasible. Negative tests for revoked/blocked/suspended users, unauthorized reads, privilege escalation, malicious uploads, enumeration and data deletion. Treat cached PII as sensitive; clear on logout/deletion, expire offline caches, never sync unauthorized stale entries.
+- The default backend can be operated on infrastructure selected by the owner: API, PostgreSQL, Keycloak, application logs and backups. Cloud vendor selection alone does not establish sovereignty; the server location, administrators, network, backups, domain, DNS and provider contracts matter.
+- Keycloak local credentials are the default. Social identity federation, hosted email and hosted SMS are not enabled. Each external provider would receive some user or network data and must be an explicit, reviewed exception.
+- Profiles default to private. Directory listing, each contact field, and recipient-side device sync are distinct opt-ins. Store consent version, scope, timestamp and withdrawal; let users preview public fields.
+- Phone verification proves control of a number only. OTP is short-lived, HMAC-protected, rate-limited by account and phone, and removed after its retention window. The local SMS gateway is disabled by default. Confirm DRC delivery, routing, gateway security and costs before enabling it.
+- No upload or server-side read of the personal address book. Never log names, phone numbers, email, OTP, profile text, report details, bearer tokens or device contact data. Public fixtures use synthetic people only.
+- Recipients can independently save or copy details. Withdrawal revokes server visibility and the next successful, complete device sync can reconcile app-managed contacts; it cannot recall independent copies or erase offline devices immediately.
 
-## Rust / FFI boundary
-Planner receives only bounded account-scoped opaque UID/version/fingerprint metadata for authorized desired records and demonstrably managed mappings. No names, raw phone numbers, tokens, full address book, logging or persistence in Rust. Opaque identifiers remain potentially personal data; do not log them. Dart validates generation, consent, permissions, ownership and record preconditions before applying any output. On error, partial snapshot or stale authorization: no destructive writes. Generated native glue and transitive dependencies remain security review targets; memory safety is not authorization. See RUST-CORE.md.
+## Server controls
 
-## Deletion and transparency
-Implement in-app deletion and accessible web request mechanism, with identity verification and idempotent server-side cascade: unpublish, revoke access, delete photos, private data and auth identity, remove local cache and reconcile tombstones. Document backup expiration and any legally required retention with purpose and duration; do not promise instantaneous removal from offline devices. Provide privacy policy, Google Play Data safety declaration and consent disclosures before launch. Establish verified support/privacy contact privately before publication.
+- Validate OIDC issuer, signature, expiry, permitted algorithm and authorized client. Derive account IDs server-side. Moderator role is assigned only by a trusted Keycloak operator.
+- Keep application database and migration roles separate. API writes use parameterized SQL. Keep official registry mutation on a privileged operator workflow; the API role cannot edit registry rows.
+- Apply per-operation rate limits, daily abuse-report quota, bounded request/page sizes, idempotency for reports, input allowlists and both-direction block checks. No client-side database access, full address-book import, bulk export or unrestricted endpoint.
+- Restrict Keycloak's account-administration service account to the minimum user-removal privilege. Store its secret only in server-side secret management. Production requires HTTPS, restricted network access, timely patching, encrypted backups and tested restore.
+- Keep error responses generic. Do not include tokens, OTPs, phone/email, report text, address-book data or SQL details in logs. Review dependency licenses and security advisories before releases.
 
-## Platform approval
-Request the minimum permissions and only after contextual user choice. Validate current Android and Google Play contacts restrictions for target SDK, including restricted MANAGE_CONTACTS where applicable. Justify sync as core functionality and submit necessary declaration; approval not guaranteed. If denied, preserve directory and explicit user-directed exports, label auto-sync blocked and obtain owner decision before release. Do not bypass platform policy.
+## Phone, email and account deletion
 
-For iOS, verify App Store Review Guidelines 4.8 (equivalent privacy-preserving login; prefer Sign in with Apple) and 5.1.2 (no address-book harvesting or distribution); only self-submitted, consenting directory data may reach the server. Handle denied/limited Contacts authorization, request purpose string, and test safe managed-contact mutation. Review app privacy labels, account deletion, and background task constraints. Store acceptance and license/distribution compatibility must be checked before shipping. No iOS release if its safety or policy gate is blocked.
+The local SMS adapter sends only after explicit user action. No SMS is sent unless the operator configures a local gateway and secrets. The request body contract is `{ to, message }` with an 8-second timeout and bearer token; the gateway must return a successful HTTP status. Document and secure any carrier/telecom hand-off. Password recovery is not available through email until an SMTP service and verified recovery flow are configured.
 
-References:
-- https://support.google.com/googleplay/android-developer/answer/10144311
-- https://support.google.com/googleplay/android-developer/answer/13327111
-- https://support.google.com/googleplay/android-developer/answer/16558241
-- https://firebase.google.com/docs/auth/flutter/phone-auth
+Account deletion requires recent authentication and typed confirmation. The backend first removes the profile from directory/sync, then deletes the Keycloak identity and application data; interrupted deletion can be retried. A one-way hash of the OIDC subject is retained to prevent a still-valid token from recreating a deleted account. Define and disclose encrypted-backup expiry before production; a restore can reintroduce deleted data until that backup ages out, so maintain an auditable deletion/restore process.
 
-## Official registry and first-session permissions
-[OFFICIAL-CONTACTS.md](OFFICIAL-CONTACTS.md) is binding. No compulsory marketing contacts, bundling consent, broad permission for promotion, phonebook ingestion, or app lockout. Explicit purpose-specific disclosures; user-directed system save alternative, withdrawal, manual deletion exclusion, no SDK collection. Verify store requirements and legal notice before release.
+The mobile app must clear its cache/mappings at logout or deletion, respect device ownership, and never edit or delete unmanaged contacts. An accessible web deletion path remains unimplemented and is required before store release if the platform's account-deletion policy requires it.
+
+## Contact synchronization and native permissions
+
+Request the minimum Android/iOS Contacts permission only after contextual explanation and explicit choice. Fetch a complete, generation-stable API snapshot before planning changes. Change only records provably created and managed by the app. On permission denial, limited access, stale generation, offline failure or ownership ambiguity, fail closed and preserve user data. Never force re-add a manually deleted contact.
+
+Validate current Play and App Store rules for target SDK, API usage, disclosures and permission declarations before submission. Keep a user-directed system-save/vCard fallback if broad permissions are not allowed. Store approval is not guaranteed; do not bypass policies. Official contact entry and collective sync rules are in [OFFICIAL-CONTACTS.md](OFFICIAL-CONTACTS.md).
+
+## Rust / native boundary
+
+If adopted, the planner receives only bounded opaque profile IDs, versions and proven-managed mappings. It never receives names, phone numbers, tokens, a full address book, network access or persistence. Dart rechecks generation, consent, account, ownership and permissions before applying an output. See [RUST-CORE.md](RUST-CORE.md).
+
+## Required release evidence
+
+- Privacy notice, support contact, retention table, Keycloak/account-deletion behavior and operator responsibilities reviewed before real accounts.
+- Synthetic security checks for invalid tokens, unpublished/withdrawn/suspended/deleted profiles, field consent, blocks, unauthorized moderation, OTP expiry/replay/attempt limits, idempotent reports and account deletion retry.
+- Demonstrate no unrelated contact reads/uploads/writes and no destructive operation after incomplete or stale sync on real Android/iOS devices.
+- Encrypt backups, isolate restore drills, record backup age and recovery objectives, and show how restored data is rechecked for deletion requests.
+- Review current Play/App Store policy, privacy labels/Data Safety and accessibility text. No store submission, paid provisioning or real SMS without owner authorization.

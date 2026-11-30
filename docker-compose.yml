@@ -1,0 +1,80 @@
+name: connect-contacts
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ROOT_PASSWORD:?Set POSTGRES_ROOT_PASSWORD}
+      CC_MIGRATOR_PASSWORD: ${CC_MIGRATOR_PASSWORD:?Set CC_MIGRATOR_PASSWORD}
+      CC_API_PASSWORD: ${CC_API_PASSWORD:?Set CC_API_PASSWORD}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Set KEYCLOAK_DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [private]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: cc_keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Set KEYCLOAK_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_BOOTSTRAP_USER:?Set KEYCLOAK_BOOTSTRAP_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_BOOTSTRAP_PASSWORD:?Set KEYCLOAK_BOOTSTRAP_PASSWORD}
+      KC_HOSTNAME: http://localhost:8080
+      KC_HTTP_ENABLED: "true"
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./infra/keycloak/realm-connect-contacts.json:/opt/keycloak/data/import/realm-connect-contacts.json:ro
+    networks: [private]
+
+  migrate:
+    build: { context: ., dockerfile: backend/api/Dockerfile, target: build }
+    command: ["sh", "-c", "npm run db:migrate && npm run db:permissions"]
+    profiles: ["ops"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://cc_migrator:${CC_MIGRATOR_PASSWORD:?Set CC_MIGRATOR_PASSWORD}@postgres:5432/connect_contacts
+    networks: [private]
+
+  api:
+    build: { context: ., dockerfile: backend/api/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      keycloak: { condition: service_started }
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgresql://cc_api:${CC_API_PASSWORD:?Set CC_API_PASSWORD}@postgres:5432/connect_contacts
+      OIDC_ISSUER: http://localhost:8080/realms/connect-contacts
+      OIDC_JWKS_URL: http://keycloak:8080/realms/connect-contacts/protocol/openid-connect/certs
+      OIDC_CLIENT_ID: connect-contacts-app
+      KEYCLOAK_ISSUER: http://keycloak:8080/realms/connect-contacts
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      PHONE_OTP_PEPPER: ${PHONE_OTP_PEPPER:?Set PHONE_OTP_PEPPER}
+      SMS_GATEWAY_URL: ${SMS_GATEWAY_URL:-}
+      SMS_GATEWAY_TOKEN: ${SMS_GATEWAY_TOKEN:-}
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [private]
+
+volumes:
+  postgres_data:
+networks:
+  private:
+    driver: bridge
