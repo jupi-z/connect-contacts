@@ -139,6 +139,13 @@ function searchText(profile: Profile): string {
     .filter((part): part is string => typeof part === 'string').join(' '));
 }
 
+function profileDisplayNameLower(profile: Profile): string {
+  const name = typeof profile.displayName === 'string' && profile.displayName.trim()
+    ? profile.displayName
+    : [profile.givenName, profile.familyName].filter((part): part is string => typeof part === 'string' && Boolean(part)).join(' ');
+  return normalizeSearchText(name);
+}
+
 async function nextRevision(client: PoolClient, accountId: string): Promise<number> {
   const result = await client.query<{ public_revision: number }>(
     'UPDATE profiles SET public_revision = public_revision + 1, updated_at = now() WHERE user_id = $1::uuid RETURNING public_revision',
@@ -205,6 +212,8 @@ export async function saveProfileDraftData(accountId: string, input: unknown): P
     }
     values.push(searchText(merged));
     assignments.push(`search_text = $${values.length}`);
+    values.push(profileDisplayNameLower(merged));
+    assignments.push(`display_name_lower = $${values.length}`);
     values.push(normalizeSearchText(typeof merged.profession === 'string' ? merged.profession : ''));
     assignments.push(`profession_key = $${values.length}`);
     if (phoneChanged) {

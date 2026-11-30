@@ -27,6 +27,7 @@ CREATE TABLE profiles (
   family_name text,
   postnom text,
   display_name text,
+  display_name_lower text NOT NULL DEFAULT '',
   profession text,
   profession_key text NOT NULL DEFAULT '',
   sector_code text,
@@ -75,7 +76,7 @@ SELECT
   p.user_id,
   p.public_revision AS revision,
   COALESCE(NULLIF(p.display_name, ''), concat_ws(' ', p.given_name, p.family_name)) AS display_name,
-  lower(COALESCE(NULLIF(p.display_name, ''), concat_ws(' ', p.given_name, p.family_name))) AS display_name_lower,
+  p.display_name_lower,
   p.profession,
   p.profession_key,
   p.sector_code,
@@ -110,7 +111,7 @@ CREATE INDEX profiles_search_trgm_idx ON profiles USING gin (search_text gin_trg
 CREATE INDEX profiles_profession_key_idx ON profiles (profession_key, user_id) WHERE published_at IS NOT NULL;
 CREATE INDEX directory_profiles_location_idx ON profiles (sector_code, province_code, city_code, user_id)
   WHERE published_at IS NOT NULL;
-CREATE INDEX directory_profiles_name_idx ON profiles (lower(COALESCE(NULLIF(display_name, ''), concat_ws(' ', given_name, family_name))), user_id)
+CREATE INDEX directory_profiles_name_idx ON profiles (display_name_lower, user_id)
   WHERE published_at IS NOT NULL;
 
 CREATE TABLE profile_revocations (
